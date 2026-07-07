@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolão Copa do Mundo 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #080c14;
+            --bg-secondary: #0d1421;
+            --bg-card: #111827;
+            --bg-card-hover: #161f30;
+            --border: #1e2d45;
+            --border-glow: #c9a84c;
+            --gold: #c9a84c;
+            --gold-light: #f0d080;
+            --gold-dark: #8b6914;
+            --text-primary: #f0f4ff;
+            --text-secondary: #8899bb;
+            --text-muted: #4a5a7a;
+            --accent-green: #22c55e;
+            --accent-red: #ef4444;
+            --shadow-gold: 0 0 30px rgba(201,168,76,0.15);
+            --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── HERO ─────────────────────────────────────────── */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .hero-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            filter: brightness(0.6);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom,
+                rgba(8,12,20,0.1) 0%,
+                rgba(8,12,20,0.3) 50%,
+                rgba(8,12,20,1) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px 40px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+            color: #000;
+            font-size: 0.7em;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            font-size: 3.2em;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1;
+            background: linear-gradient(135deg, #fff 30%, var(--gold-light) 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1em;
+            color: var(--text-secondary);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* ── MAIN CONTENT ─────────────────────────────────── */
+        .main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ── STATS GRID ───────────────────────────────────── */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 48px;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.72em;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .stat-sub {
+            font-size: 0.78em;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* ── SECTION HEADER ───────────────────────────────── */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .btn-add {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-add svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ── PARTICIPANTS GRID ────────────────────────────── */
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .participant-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .participant-card:hover {
+            border-color: var(--border-glow);
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-4px);
+        }
+
+        .card-flag-banner {
+            height: 110px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card-flag-banner .flag-emoji {
+            font-size: 72px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+            z-index: 2;
+            position: relative;
+        }
+
+        .card-flag-banner .flag-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.25;
+            background-size: cover;
+            background-position: center;
+            filter: blur(2px) saturate(1.5);
+        }
+
+        .card-flag-banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(to bottom, transparent, var(--bg-card));
+        }
+
+        .card-body {
+            padding: 18px 20px 20px;
+        }
+
+        .card-participant-name {
+            font-size: 1.05em;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .card-team-name {
+            font-size: 0.85em;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-divider {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 16px;
+        }
+
+        .card-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .card-stat-item {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        .card-stat-label {
+            font-size: 0.68em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .card-stat-value {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-stat-value.win {
+            color: var(--accent-green);
+        }
+
+        .btn-remove {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 9px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-remove:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+            background: rgba(239,68,68,0.06);
+        }
+
+        /* ── EMPTY STATE ──────────────────────────────────── */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state .empty-icon {
+            font-size: 4em;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .empty-state p {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        /* ── MODAL ────────────────────────────────────────── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            width: 90%;
+            max-width: 460px;
+            position: relative;
+            animation: modalIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            border-radius: 20px 20px 0 0;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .modal-title {
+            font-size: 1.3em;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 16px;
+            color: var(--text-primary);
+            font-size: 0.95em;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+            appearance: none;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+        }
+
+        .form-select option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .form-input.error {
+            border-color: var(--accent-red);
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            20%,60% { transform: translateX(-6px); }
+            40%,80% { transform: translateX(6px); }
+        }
+
+        .error-msg {
+            font-size: 0.78em;
+            color: var(--accent-red);
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-msg.visible { display: block; }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        .btn-confirm {
+            flex: 2;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #000;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-confirm:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+        }
+
+        .lock-icon {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 16px;
+        }
+
+        /* ── FOOTER ───────────────────────────────────────── */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.8em;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+        }
+
+        /* ── RESPONSIVE ───────────────────────────────────── */
+        @media (max-width: 768px) {
+            .hero { height: 320px; }
+            .hero-title { font-size: 2.2em; }
+            .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+            .participants-grid { grid-template-columns: 1fr; }
+            .section-header { flex-direction: column; align-items: flex-start; }
+            .main { padding: 0 16px 60px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 1.8em; }
+            .stat-value { font-size: 1.6em; }
+        }
+
+        /* ── ANIMATIONS ───────────────────────────────────── */
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .participant-card {
+            animation: fadeIn 0.4s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<section class="hero">
+    <img src="bolao_hero.jpg" alt="Copa do Mundo 2026" class="hero-img" onerror="this.style.display='none'">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge">⚽ Bolão Oficial</div>
+        <h1 class="hero-title">Copa do Mundo 2026</h1>
+        <p class="hero-subtitle">Quem vai levantar a taça? Faça sua aposta.</p>
+    </div>
+</section>
+
+<!-- ── MAIN ───────────────────────────────────────────────── -->
+<main class="main">
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-icon">👥</span>
+            <div class="stat-label">Participantes</div>
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-sub">pessoas apostando</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">💰</span>
+            <div class="stat-label">Total Arrecadado</div>
+            <div class="stat-value" id="statRaised">R$ 0</div>
+            <div class="stat-sub">R$ 100 por aposta</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🏆</span>
+            <div class="stat-label">Prêmio Total</div>
+            <div class="stat-value" id="statPrize">R$ 0</div>
+            <div class="stat-sub">para o(s) vencedor(es)</div>
+        </div>
+    </div>
+
+    <!-- Section Header -->
+    <div class="section-header">
+        <h2 class="section-title">Apostas <span>em andamento</span></h2>
+        <button class="btn-add" onclick="openPasswordModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Adicionar Participante
+        </button>
+    </div>
+
+    <!-- Grid -->
+    <div class="participants-grid" id="participantsGrid"></div>
+
+</main>
+
+<footer class="footer">
+    Bolão Copa do Mundo 2026 &nbsp;·&nbsp; Valor fixo R$ 100 por participante
+</footer>
+
+<!-- ── MODAL: SENHA ───────────────────────────────────────── -->
+<div class="modal-overlay" id="passwordModal">
+    <div class="modal-box">
+        <div class="lock-icon">🔐</div>
+        <h2 class="modal-title">Área Restrita</h2>
+        <p class="modal-subtitle">Digite a senha do administrador para continuar.</p>
+        <div class="form-group">
+            <label class="form-label">Senha</label>
+            <input type="password" class="form-input" id="passwordInput" placeholder="••••••••••••"
+                onkeydown="if(event.key==='Enter') confirmPassword()">
+            <div class="error-msg" id="passwordError">Senha incorreta. Tente novamente.</div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closePasswordModal()">Cancelar</button>
+            <button class="btn-confirm" onclick="confirmPassword()">Entrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── MODAL: ADICIONAR PARTICIPANTE ─────────────────────── -->
+<div class="modal-overlay" id="addModal">
+    <div class="modal-box">
+        <h2 class="modal-title">Novo Participante</h2>
+        <p class="modal-subtitle">Preencha os dados abaixo para registrar a aposta.</p>
+
+        <div class="form-group">
+            <label class="form-label">Nome completo</label>
+            <input type="text" class="form-input" id="inputName" placeholder="Ex: João Silva"
+                onkeydown="if(event.key==='Enter') submitAdd()">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Time apostado</label>
+            <select class="form-select" id="inputTeam">
+                <option value="">Selecione um time...</option>
+                <option value="brasil">🇧🇷 Brasil</option>
+                <option value="argentina">🇦🇷 Argentina</option>
+                <option value="franca">🇫🇷 França</option>
+                <option value="alemanha">🇩🇪 Alemanha</option>
+                <option value="espanha">🇪🇸 Espanha</option>
+                <option value="inglaterra">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</option>
+                <option value="italia">🇮🇹 Itália</option>
+                <option value="holanda">🇳🇱 Holanda</option>
+                <option value="belgica">🇧🇪 Bélgica</option>
+                <option value="portugal">🇵🇹 Portugal</option>
+                <option value="uruguai">🇺🇾 Uruguai</option>
+                <option value="mexico">🇲🇽 México</option>
+                <option value="canada">🇨🇦 Canadá</option>
+                <option value="eua">🇺🇸 EUA</option>
+                <option value="japao">🇯🇵 Japão</option>
+                <option value="coreia">🇰🇷 Coreia do Sul</option>
+                <option value="australia">🇦🇺 Austrália</option>
+                <option value="marrocos">🇲🇦 Marrocos</option>
+                <option value="senegal">🇸🇳 Senegal</option>
+                <option value="nigeria">🇳🇬 Nigéria</option>
+                <option value="colombia">🇨🇴 Colômbia</option>
+                <option value="chile">🇨🇱 Chile</option>
+                <option value="peru">🇵🇪 Peru</option>
+                <option value="paraguai">🇵🇾 Paraguai</option>
+                <option value="suica">🇨🇭 Suíça</option>
+                <option value="suecia">🇸🇪 Suécia</option>
+                <option value="dinamarca">🇩🇰 Dinamarca</option>
+                <option value="noruega">🇳🇴 Noruega</option>
+                <option value="polonia">🇵🇱 Polônia</option>
+                <option value="turquia">🇹🇷 Turquia</option>
+                <option value="ucrania">🇺🇦 Ucrânia</option>
+                <option value="egito">🇪🇬 Egito</option>
+                <option value="marrocos">🇲🇦 Marrocos</option>
+                <option value="croacia">🇭🇷 Croácia</option>
+                <option value="servia">🇷🇸 Sérvia</option>
+            </select>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeAddModal()">Cancelar</button>
+            <button class="btn-confirm" onclick="submitAdd()">Confirmar Aposta</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── MODAL: CONFIRMAR REMOÇÃO ───────────────────────────── -->
+<div class="modal-overlay" id="removeModal">
+    <div class="modal-box">
+        <div class="lock-icon">🗑️</div>
+        <h2 class="modal-title">Remover Participante</h2>
+        <p class="modal-subtitle" id="removeModalSubtitle">Tem certeza que deseja remover este participante?</p>
+        <div class="modal-actions">
+            <button class="btn-cancel" onclick="closeRemoveModal()">Cancelar</button>
+            <button class="btn-confirm" style="background: linear-gradient(135deg,#b91c1c,#ef4444); color:#fff;"
+                onclick="confirmRemove()">Remover</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ── DADOS DOS TIMES ──────────────────────────────────────────
+const TEAMS = {
+    brasil:    { name: 'Brasil',        emoji: '🇧🇷', color1: '#009c3b', color2: '#ffd700' },
+    argentina: { name: 'Argentina',     emoji: '🇦🇷', color1: '#74acdf', color2: '#ffffff' },
+    franca:    { name: 'França',        emoji: '🇫🇷', color1: '#002395', color2: '#ED2939' },
+    alemanha:  { name: 'Alemanha',      emoji: '🇩🇪', color1: '#000000', color2: '#DD0000' },
+    espanha:   { name: 'Espanha',       emoji: '🇪🇸', color1: '#c60b1e', color2: '#ffc400' },
+    inglaterra:{ name: 'Inglaterra',    emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', color1: '#012169', color2: '#cf142b' },
+    italia:    { name: 'Itália',        emoji: '🇮🇹', color1: '#009246', color2: '#ce2b37' },
+    holanda:   { name: 'Holanda',       emoji: '🇳🇱', color1: '#ae1c28', color2: '#21468b' },
+    belgica:   { name: 'Bélgica',       emoji: '🇧🇪', color1: '#000000', color2: '#ffd700' },
+    portugal:  { name: 'Portugal',      emoji: '🇵🇹', color1: '#006600', color2: '#ff0000' },
+    uruguai:   { name: 'Uruguai',       emoji: '🇺🇾', color1: '#5aaad0', color2: '#ffffff' },
+    mexico:    { name: 'México',        emoji: '🇲🇽', color1: '#006341', color2: '#ce1126' },
+    canada:    { name: 'Canadá',        emoji: '🇨🇦', color1: '#ff0000', color2: '#ffffff' },
+    eua:       { name: 'EUA',           emoji: '🇺🇸', color1: '#3c3b6b', color2: '#b22234' },
+    japao:     { name: 'Japão',         emoji: '🇯🇵', color1: '#bc002d', color2: '#ffffff' },
+    coreia:    { name: 'Coreia do Sul', emoji: '🇰🇷', color1: '#c60c30', color2: '#003478' },
+    australia: { name: 'Austrália',     emoji: '🇦🇺', color1: '#00008b', color2: '#ffcd00' },
+    marrocos:  { name: 'Marrocos',      emoji: '🇲🇦', color1: '#c1272d', color2: '#006233' },
+    senegal:   { name: 'Senegal',       emoji: '🇸🇳', color1: '#00853f', color2: '#fcd116' },
+    nigeria:   { name: 'Nigéria',       emoji: '🇳🇬', color1: '#008751', color2: '#ffffff' },
+    colombia:  { name: 'Colômbia',      emoji: '🇨🇴', color1: '#fcd116', color2: '#003087' },
+    chile:     { name: 'Chile',         emoji: '🇨🇱', color1: '#d52b1e', color2: '#0039a6' },
+    peru:      { name: 'Peru',          emoji: '🇵🇪', color1: '#d91023', color2: '#ffffff' },
+    paraguai:  { name: 'Paraguai',      emoji: '🇵🇾', color1: '#d52b1e', color2: '#0038a8' },
+    suica:     { name: 'Suíça',         emoji: '🇨🇭', color1: '#ff0000', color2: '#ffffff' },
+    suecia:    { name: 'Suécia',        emoji: '🇸🇪', color1: '#006aa7', color2: '#fecc02' },
+    dinamarca: { name: 'Dinamarca',     emoji: '🇩🇰', color1: '#c60c30', color2: '#ffffff' },
+    noruega:   { name: 'Noruega',       emoji: '🇳🇴', color1: '#ef2b2d', color2: '#002868' },
+    polonia:   { name: 'Polônia',       emoji: '🇵🇱', color1: '#dc143c', color2: '#ffffff' },
+    turquia:   { name: 'Turquia',       emoji: '🇹🇷', color1: '#e30a17', color2: '#ffffff' },
+    ucrania:   { name: 'Ucrânia',       emoji: '🇺🇦', color1: '#005bbb', color2: '#ffd500' },
+    egito:     { name: 'Egito',         emoji: '🇪🇬', color1: '#ce1126', color2: '#000000' },
+    croacia:   { name: 'Croácia',       emoji: '🇭🇷', color1: '#ff0000', color2: '#0000cd' },
+    servia:    { name: 'Sérvia',        emoji: '🇷🇸', color1: '#c6363c', color2: '#0c4076' },
+};
+
+const SENHA = 'Bolao2026ericklima';
+const BET   = 100;
+
+// ── ESTADO ───────────────────────────────────────────────────
+let participants = [];
+let pendingAction = null; // 'add' | 'remove'
+let pendingRemoveIndex = null;
+
+// ── PERSISTÊNCIA ─────────────────────────────────────────────
+function load() {
+    const raw = localStorage.getItem('bolao2026_v2');
+    if (raw) participants = JSON.parse(raw);
+    render();
+}
+
+function save() {
+    localStorage.setItem('bolao2026_v2', JSON.stringify(participants));
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function render() {
+    // Stats
+    const total   = participants.length;
+    const raised  = total * BET;
+    document.getElementById('statTotal').textContent  = total;
+    document.getElementById('statRaised').textContent = 'R$ ' + raised.toLocaleString('pt-BR');
+    document.getElementById('statPrize').textContent  = 'R$ ' + raised.toLocaleString('pt-BR');
+
+    // Grid
+    const grid = document.getElementById('participantsGrid');
+
+    if (total === 0) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">⚽</div>
+                <p>Nenhuma aposta registrada ainda.<br>Clique em <strong style="color:var(--gold)">Adicionar Participante</strong> para começar!</p>
+            </div>`;
+        return;
+    }
+
+    // Contar apostas por time
+    const teamCount = {};
+    participants.forEach(p => { teamCount[p.team] = (teamCount[p.team] || 0) + 1; });
+
+    grid.innerHTML = participants.map((p, i) => {
+        const t   = TEAMS[p.team] || { name: p.team, emoji: '🏳️', color1: '#333', color2: '#666' };
+        const cnt = teamCount[p.team] || 1;
+        const win = Math.round((raised / cnt) * 100) / 100;
+
+        return `
+        <div class="participant-card" style="animation-delay:${i * 0.05}s">
+            <div class="card-flag-banner"
+                 style="background: linear-gradient(135deg, ${t.color1}55 0%, ${t.color2}55 100%);">
+                <div class="flag-bg"
+                     style="background: linear-gradient(135deg, ${t.color1} 0%, ${t.color2} 100%);"></div>
+                <span class="flag-emoji">${t.emoji}</span>
+            </div>
+            <div class="card-body">
+                <div class="card-participant-name">${escHtml(p.name)}</div>
+                <div class="card-team-name">⚽ ${t.name}</div>
+                <div class="card-divider"></div>
+                <div class="card-stats">
+                    <div class="card-stat-item">
+                        <div class="card-stat-label">Aposta</div>
+                        <div class="card-stat-value">R$ ${BET.toLocaleString('pt-BR')}</div>
+                    </div>
+                    <div class="card-stat-item">
+                        <div class="card-stat-label">Possível ganho</div>
+                        <div class="card-stat-value win">R$ ${win.toLocaleString('pt-BR', {minimumFractionDigits:2})}</div>
+                    </div>
+                </div>
+                <button class="btn-remove" onclick="openRemoveModal(${i})">Remover participante</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── MODAL SENHA ───────────────────────────────────────────────
+function openPasswordModal(action) {
+    pendingAction = action || 'add';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordError').classList.remove('visible');
+    document.getElementById('passwordInput').classList.remove('error');
+    document.getElementById('passwordModal').classList.add('active');
+    setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+}
+
+function closePasswordModal() {
+    document.getElementById('passwordModal').classList.remove('active');
+    pendingAction = null;
+}
+
+function confirmPassword() {
+    const val = document.getElementById('passwordInput').value;
+    if (val === SENHA) {
+        const action = pendingAction;
+        const removeIdx = pendingRemoveIndex;
+        closePasswordModal();
+        if (action === 'add')    openAddModal();
+        if (action === 'remove') openRemoveModal(removeIdx, true);
+    } else {
+        document.getElementById('passwordError').classList.add('visible');
+        document.getElementById('passwordInput').classList.add('error');
+        document.getElementById('passwordInput').value = '';
+        setTimeout(() => {
+            document.getElementById('passwordInput').classList.remove('error');
+        }, 500);
+    }
+}
+
+// ── MODAL ADICIONAR ───────────────────────────────────────────
+function openAddModal() {
+    document.getElementById('inputName').value  = '';
+    document.getElementById('inputTeam').value  = '';
+    document.getElementById('addModal').classList.add('active');
+    setTimeout(() => document.getElementById('inputName').focus(), 100);
+}
+
+function closeAddModal() {
+    document.getElementById('addModal').classList.remove('active');
+}
+
+function submitAdd() {
+    const name = document.getElementById('inputName').value.trim();
+    const team = document.getElementById('inputTeam').value;
+    if (!name || !team) {
+        alert('Preencha o nome e selecione um time.');
+        return;
+    }
+    participants.push({ name, team, bet: BET });
+    save();
+    render();
+    closeAddModal();
+}
+
+// ── MODAL REMOVER ─────────────────────────────────────────────
+function openRemoveModal(index, authenticated) {
+    if (!authenticated) {
+        pendingAction = 'remove';
+        pendingRemoveIndex = index;
+        openPasswordModal('remove');
+        return;
+    }
+    pendingRemoveIndex = index;
+    const p = participants[index];
+    const t = TEAMS[p.team] || { name: p.team };
+    document.getElementById('removeModalSubtitle').textContent =
+        `Remover "${p.name}" (${t.name}) do bolão?`;
+    document.getElementById('removeModal').classList.add('active');
+}
+
+function closeRemoveModal() {
+    document.getElementById('removeModal').classList.remove('active');
+    pendingRemoveIndex = null;
+}
+
+function confirmRemove() {
+    if (pendingRemoveIndex !== null) {
+        participants.splice(pendingRemoveIndex, 1);
+        save();
+        render();
+    }
+    closeRemoveModal();
+}
+
+// ── FECHAR AO CLICAR FORA ─────────────────────────────────────
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+        if (e.target === overlay) {
+            overlay.classList.remove('active');
+        }
+    });
+});
+
+// ── INIT ──────────────────────────────────────────────────────
+load();
+</script>
+</body>
+</html>
